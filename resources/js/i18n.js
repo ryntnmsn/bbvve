@@ -58,6 +58,7 @@ const translations = {
         'Discover how Beter VvE Beheer can support your association.': 'Ontdek hoe Beter VvE Beheer uw vereniging kan ondersteunen.',
         'Schedule an Introduction': 'Plan een kennismaking',
         'Our Services': 'Onze diensten',
+        'Open menu': 'Menu openen', 'Close menu': 'Menu sluiten',
         'Professional HOA Management, Tailored to Your Association.': 'Professioneel VvE-beheer op maat voor uw vereniging.',
         "From financial administration to technical maintenance and board support, we help your Homeowners' Association stay organized.": 'Van financiële administratie tot technisch onderhoud en bestuursondersteuning: wij helpen uw VvE overzichtelijk te beheren.',
         'Discuss Your HOA With Us': 'Bespreek uw VvE met ons',

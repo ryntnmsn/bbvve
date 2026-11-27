@@ -154,7 +154,7 @@ const frequentlyAskedQuestions = [
                     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
                         <a
                             href="/contact"
-                            class="inline-flex min-h-12 items-stretch bg-bborange text-sm font-semibold text-white transition hover:bg-bborange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bborange"
+                            class="inline-flex min-h-12 self-start items-stretch bg-bborange text-sm font-semibold text-white transition hover:bg-bborange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bborange"
                         >
                             <span class="flex items-center px-5 py-3">{{ t('Request a Free Proposal') }}</span>
                             <span aria-hidden="true" class="flex w-12 items-center justify-center bg-bbcyan">
