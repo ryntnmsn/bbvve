@@ -2,6 +2,9 @@
 import { Head } from "@inertiajs/vue3";
 import Header from "../../Components/Public/Header.vue";
 import Footer from "../../Components/Public/Footer.vue";
+import { useLocale } from '../../i18n';
+
+const { t } = useLocale();
 
 const services = [
     {
@@ -72,7 +75,7 @@ const services = [
 </script>
 
 <template>
-    <Head title="Our HOA Management Services · Better Beheer" />
+    <Head :title="`${t('Our Services')} · Better Beheer`" />
 
     <div class="min-h-screen bg-white text-bbcyandark">
         <Header />
@@ -86,27 +89,24 @@ const services = [
                         <p
                             class="text-sm font-bold uppercase tracking-wide text-bbcyansemidark sm:text-base"
                         >
-                            Our Services
+                            {{ t('Our Services') }}
                         </p>
                         <h1
                             class="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
                         >
-                            Professional HOA Management, Tailored to Your
-                            Association.
+                            {{ t('Professional HOA Management, Tailored to Your Association.') }}
                         </h1>
                         <p
                             class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8"
                         >
-                            From financial administration to technical
-                            maintenance and board support, we help your
-                            Homeowners' Association stay organized.
+                            {{ t("From financial administration to technical maintenance and board support, we help your Homeowners' Association stay organized.") }}
                         </p>
                         <a
                             href="/contact"
                             class="mt-7 inline-flex min-h-12 items-stretch bg-bborange text-sm font-semibold text-white transition hover:bg-bborange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bborange"
                         >
                             <span class="flex items-center px-5 py-3"
-                                >Discuss Your HOA With Us</span
+                                >{{ t('Discuss Your HOA With Us') }}</span
                             >
                             <span
                                 aria-hidden="true"
@@ -133,25 +133,20 @@ const services = [
                         <h2
                             class="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl"
                         >
-                            One Management Partner for Your HOA.
+                            {{ t('One Management Partner for Your HOA.') }}
                         </h2>
                         <p class="mt-5 text-base leading-7">
-                            A Homeowners' Association has various
-                            responsibilities. Administrative, financial, and
-                            technical matters must work together to ensure
-                            effective management.
+                            {{ t('A Homeowners Association has various responsibilities. Administrative, financial, and technical matters must work together to ensure effective management.') }}
                         </p>
                         <p class="mt-3 text-base leading-7">
-                            Beter VvE Beheer provides support across different
-                            areas, helping your board maintain better oversight
-                            and ensuring owners know what to expect.
+                            {{ t('Beter VvE Beheer provides support across different areas, helping your board maintain better oversight and ensuring owners know what to expect.') }}
                         </p>
                     </div>
                 </div>
             </section>
 
             <section
-                aria-label="Management services"
+                :aria-label="t('Management services')"
                 class="bg-linear-to-r from-[#fdf9f1] via-[#f3fcf8] to-[#e8fffa] py-16 sm:py-20 lg:py-24"
             >
                 <div
@@ -171,7 +166,7 @@ const services = [
                                 <p
                                     class="text-sm font-bold uppercase tracking-wide text-bbcyansemidark"
                                 >
-                                    {{ service.title }}
+                                    {{ t(service.title) }}
                                     <span class="ml-2 text-bborange">{{
                                         service.number
                                     }}</span>
@@ -179,17 +174,17 @@ const services = [
                                 <h2
                                     class="mt-3 text-2xl font-bold leading-tight sm:text-3xl"
                                 >
-                                    {{ service.heading }}
+                                    {{ t(service.heading) }}
                                 </h2>
                                 <p class="mt-4 text-base leading-7">
-                                    {{ service.description }}
+                                    {{ t(service.description) }}
                                 </p>
                             </div>
                             <div
                                 class="bg-[#f7fcfa] p-6 !pt-0 sm:p-10 lg:p-12"
                             >
                                 <h3 class="font-semibold">
-                                    {{ service.listHeading }}
+                                    {{ t(service.listHeading) }}
                                 </h3>
                                 <ul class="mt-5 flex flex-col gap-3">
                                     <li
@@ -211,7 +206,7 @@ const services = [
                                                 stroke-linejoin="round"
                                             />
                                         </svg>
-                                        <span>{{ item }}</span>
+                                        <span>{{ t(item) }}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -229,12 +224,10 @@ const services = [
                         <h2
                             class="text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl"
                         >
-                            Looking for Professional Support for Your HOA?
+                            {{ t('Looking for Professional Support for Your HOA?') }}
                         </h2>
                         <p class="mt-4 text-base leading-7 text-white">
-                            Every association has different requirements. We
-                            would be happy to discuss which management services
-                            are most suitable for your HOA.
+                            {{ t('Every association has different requirements. We would be happy to discuss which management services are most suitable for your HOA.') }}
                         </p>
                     </div>
                     <a
@@ -242,7 +235,7 @@ const services = [
                         class="inline-flex min-h-12 shrink-0 items-stretch bg-bborange text-sm font-semibold text-white transition hover:bg-bborange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bborange"
                     >
                         <span class="flex items-center px-5 py-3"
-                            >Request a Free Proposal</span
+                            >{{ t('Request a Free Proposal') }}</span
                         >
                         <span
                             aria-hidden="true"

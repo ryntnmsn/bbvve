@@ -3,6 +3,9 @@ import { Head } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import Header from '../../Components/Public/Header.vue';
 import Footer from '../../Components/Public/Footer.vue';
+import { useLocale } from '../../i18n';
+
+const { t } = useLocale();
 
 const openQuestion = ref(null);
 
@@ -97,7 +100,7 @@ const sections = [
 </script>
 
 <template>
-    <Head title="Frequently Asked Questions · Beter VvE Beheer" />
+    <Head :title="`${t('Frequently Asked Questions')} · Beter VvE Beheer`" />
 
     <div class="min-h-screen bg-white text-bbcyandark">
         <Header />
@@ -107,13 +110,13 @@ const sections = [
                 <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8">
                     <div class="max-w-3xl">
                         <p class="text-sm font-bold uppercase tracking-wide text-bbcyansemidark sm:text-base">
-                            Frequently Asked Questions
+                            {{ t('Frequently Asked Questions') }}
                         </p>
                         <h1 class="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                            Everything You Need to Know About HOA Management.
+                            {{ t('Everything You Need to Know About HOA Management.') }}
                         </h1>
                         <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
-                            Do you have questions about managing your Homeowners' Association? Find answers to some of the most frequently asked questions below.
+                            {{ t("Do you have questions about managing your Homeowners' Association? Find answers to some of the most frequently asked questions below.") }}
                         </p>
                     </div>
                 </div>
@@ -123,7 +126,7 @@ const sections = [
                 <div class="mx-auto flex w-full max-w-4xl flex-col gap-12 px-5 sm:px-8 lg:gap-14">
                     <section v-for="(section, sectionIndex) in sections" :key="section.title" :aria-labelledby="`faq-section-${sectionIndex}`">
                         <h2 :id="`faq-section-${sectionIndex}`" class="border-b border-slate-200 pb-4 text-xl font-bold leading-tight text-bborange sm:text-2xl">
-                            {{ section.title }}
+                            {{ t(section.title) }}
                         </h2>
                         <div class="mt-2">
                             <div v-for="(item, questionIndex) in section.questions" :key="item.question" class="py-5">
@@ -134,14 +137,14 @@ const sections = [
                                     type="button"
                                     @click="toggleQuestion(section.startNumber + questionIndex)"
                                 >
-                                    <span>{{ item.question }}</span>
+                                    <span>{{ t(item.question) }}</span>
                                     <svg :class="['mt-1 h-5 w-5 shrink-0 text-bbcyansemidark transition-transform duration-300', { 'rotate-180': openQuestion === section.startNumber + questionIndex }]" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
                                 </button>
                                 <Transition name="accordion">
                                     <div v-if="openQuestion === section.startNumber + questionIndex" :id="`faq-answer-${section.startNumber + questionIndex}`" class="accordion-content" role="region">
-                                        <p class="mt-3 max-w-3xl pr-8 text-base leading-7 text-slate-700">{{ item.answer }}</p>
+                                        <p class="mt-3 max-w-3xl pr-8 text-base leading-7 text-slate-700">{{ t(item.answer) }}</p>
                                     </div>
                                 </Transition>
                             </div>
@@ -154,11 +157,11 @@ const sections = [
                 <img :src="'/images/bbvve_logo_symbol.png'" alt="" aria-hidden="true" class="pointer-events-none absolute -right-7 top-1/2 w-[32rem] -translate-y-1/2 opacity-[0.08] sm:w-[40rem] lg:w-[56rem]" />
                 <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-start gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
                     <div class="max-w-3xl">
-                        <h2 class="text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">Can't Find the Answer You're Looking For?</h2>
-                        <p class="mt-4 text-base leading-7 text-white">We are happy to help. Get in touch with us and we will gladly answer your questions.</p>
+                        <h2 class="text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">{{ t("Can't Find the Answer You're Looking For?") }}</h2>
+                        <p class="mt-4 text-base leading-7 text-white">{{ t('We are happy to help. Get in touch with us and we will gladly answer your questions.') }}</p>
                     </div>
                     <a href="/contact" class="inline-flex min-h-12 shrink-0 items-stretch bg-bborange text-sm font-semibold text-white transition hover:bg-bborange/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bborange">
-                        <span class="flex items-center px-5 py-3">Ask Us a Question</span>
+                        <span class="flex items-center px-5 py-3">{{ t('Ask Us a Question') }}</span>
                         <span aria-hidden="true" class="flex w-12 items-center justify-center bg-bbcyan">
                             <svg class="h-5 w-5 fill-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" /></svg>
                         </span>

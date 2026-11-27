@@ -3,6 +3,9 @@ import { Head } from '@inertiajs/vue3';
 import Header from '../../Components/Public/Header.vue';
 import Body from '../../Components/Public/Body.vue';
 import Footer from '../../Components/Public/Footer.vue';
+import { useLocale } from '../../i18n';
+
+const { t } = useLocale();
 
 defineProps({
     featuredArticles: {
@@ -13,7 +16,7 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Home · Better Beheer" />
+    <Head :title="`${t('Home')} · Better Beheer`" />
 
     <div class="min-h-screen bg-white text-bbcyandark">
         <Header />
